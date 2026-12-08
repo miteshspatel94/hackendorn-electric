@@ -47,7 +47,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:8.5rem;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{
   margin:0;
@@ -115,7 +115,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
 .brand{display:flex;padding:.3rem 0;text-decoration:none;line-height:1;color:var(--navy)}
-.brand img{display:block;height:4.75rem;width:auto}
+.brand img{display:block;height:4.5rem;width:auto}
 .main-nav{display:none}
 .main-nav a{text-decoration:none;font-weight:550;padding:.5rem .15rem;position:relative}
 .main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:.2rem;height:2px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
@@ -130,6 +130,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (min-width:900px){
   .main-nav{display:flex;gap:1.9rem}
   .header-inner{min-height:4.5rem}
+  .brand img{height:7rem}
 }
 
 /* ---------- Hero ---------- */
@@ -418,7 +419,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* mobile: keep a persistent tap target for emergencies */
 @media (max-width:420px){
-  .brand img{height:3.1rem}
+  .brand img{height:4rem}
 }
 </style>
 </head>
