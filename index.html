@@ -141,7 +141,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   display:flex;align-items:center;
 }
 .hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:30% 45%;transform:scaleX(-1)} /* photo mirrored so the electrician faces in from the right, clear of the headline */
 .hero::before{ /* navy wash keeps type legible over any photo */
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(100deg,rgba(11,24,41,.95) 0%,rgba(14,29,48,.86) 48%,rgba(19,38,63,.55) 100%);
@@ -455,7 +455,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
     <!-- Placeholder: swap for a photo of your own crew on a job -->
-    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=70" alt="" loading="eager" onerror="this.remove()">
+    <img src="https://images.unsplash.com/photo-1660330589827-da8ab7dd3c02?auto=format&fit=crop&w=1920&q=70" alt="" loading="eager" onerror="this.remove()">
   </div>
 
   <div class="badge" role="img" aria-label="Established 1987">
