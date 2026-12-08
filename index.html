@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackendorn Electric LLC | Family-owned electricians in Wilmington, DE</title>
+<meta name="description" content="Family-owned electrical contractor serving Wilmington and New Castle County, Delaware. Residential, commercial and 24/7 emergency electrical work. Free estimates.">
+<meta name="theme-color" content="#13263f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+<!--
+  PLACEHOLDERS TO REPLACE (search the file for each):
+    Phone ........ (302) 593-1073  and  tel:+13025931073   (also PHONE_DISPLAY / PHONE_TEL in the script)
+    Owner ........ Chris Hackendorn (contact list + footer)
+    Email ........ info@hackendornelectrical.com
+    Tagline ...... "Wired with Skill, Powered with Integrity."
+    Est. year .... 1987
+    License ...... [NUMBER]
+    Towns ........ footer + hero + form helper text
+    Hero photo ... Unsplash URL in .hero-media (swap for your own job-site photo)
+    Form submit .. see the "SEND THE REQUEST" comment in the script
+-->
+
+<style>
+:root{
+  --navy:#13263f;
+  --navy-deep:#0b1829;
+  --navy-soft:#223c5e;
+  --copper:#9c5120;
+  --copper-dark:#83431a;
+  --copper-bright:#e29a62;
+  --cream:#f6f0e1;
+  --paper:#fcf9f0;
+  --cream-dark:#eadfc6;
+  --ink:#1b2430;
+  --muted:#4d596a;
+  --line:rgba(19,38,63,.28);
+  --error:#9d2418;
+  --display:"Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gutter:1.25rem;
+  --max:1180px;
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;
+  font-family:var(--body);
+  font-size:1.0625rem;
+  line-height:1.6;
+  color:var(--ink);
+  background-color:var(--cream);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-optical-sizing:auto;line-height:1.08;letter-spacing:-.01em}
+ul{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.on-dark :focus-visible,.hero :focus-visible,.site-footer :focus-visible,.emergency-bar:focus-visible{outline-color:var(--copper-bright)}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:var(--cream);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* double rule: the stationery detail used under every section heading */
+.rule-double{display:block;height:6px;border-top:2px solid currentColor;border-bottom:1px solid currentColor;margin-top:1.4rem}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:3.25rem;padding:.8rem 1.6rem;
+  font-weight:650;font-size:1.0625rem;text-decoration:none;
+  border:2px solid transparent;border-radius:3px;cursor:pointer;
+  transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease);
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:1.15rem;height:1.15rem;flex:none}
+.btn-copper{background:var(--copper);color:var(--paper)}
+.btn-copper:hover{background:var(--copper-dark)}
+.btn-outline-light{border-color:rgba(246,240,225,.7);color:var(--cream)}
+.btn-outline-light:hover{background:var(--cream);color:var(--navy)}
+.btn-navy{background:var(--navy);color:var(--cream)}
+.btn-navy:hover{background:var(--navy-soft)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-cream{background:var(--cream);color:var(--navy)}
+.btn-cream:hover{background:#fff}
+
+/* ---------- Emergency bar ---------- */
+.emergency-bar{
+  display:block;background:var(--navy-deep);color:var(--cream);
+  text-align:center;text-decoration:none;
+  font-size:.9375rem;line-height:1.3;padding:.55rem var(--gutter);
+  border-bottom:1px solid rgba(226,154,98,.45);
+}
+.emergency-bar strong{font-weight:650}
+.emergency-bar .num{color:var(--copper-bright);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.emergency-bar:hover .num{text-decoration-thickness:2px}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,240,225,.97);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+.brand{display:flex;padding:.3rem 0;text-decoration:none;line-height:1;color:var(--navy)}
+.brand img{display:block;height:4.75rem;width:auto}
+.main-nav{display:none}
+.main-nav a{text-decoration:none;font-weight:550;padding:.5rem .15rem;position:relative}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:.2rem;height:2px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.main-nav a:hover::after{transform:scaleX(1)}
+.header-call{min-height:2.75rem;padding:.5rem 1.05rem;font-size:1rem;white-space:nowrap}
+.header-call .long{display:none}
+
+@media (min-width:640px){
+  .header-call .long{display:inline}
+  .header-call .short{display:none}
+}
+@media (min-width:900px){
+  .main-nav{display:flex;gap:1.9rem}
+  .header-inner{min-height:4.5rem}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--navy);color:var(--cream);
+  padding:3.5rem 0 4rem;
+  min-height:min(46rem,88svh);
+  display:flex;align-items:center;
+}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::before{ /* navy wash keeps type legible over any photo */
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(11,24,41,.95) 0%,rgba(14,29,48,.86) 48%,rgba(19,38,63,.55) 100%);
+}
+.hero::after{ /* thin inset keyline, like a framed sign */
+  content:"";position:absolute;inset:.7rem;z-index:-1;border:1px solid rgba(226,154,98,.5);pointer-events:none;
+}
+.hero-copy{max-width:39rem;padding-right:4.5rem}
+.hero h1{
+  font-weight:800;font-size:clamp(3rem,11.5vw,6rem);line-height:.96;letter-spacing:-.025em;
+  font-variation-settings:"SOFT" 70;
+  color:var(--paper);
+}
+.hero h1 span{display:block}
+.hero .tagline{
+  font-family:var(--display);font-style:italic;font-weight:400;
+  font-size:clamp(1.35rem,4.4vw,1.9rem);line-height:1.25;color:var(--copper-bright);
+  margin-top:1.4rem;max-width:30rem;
+}
+.hero .family-line{margin-top:1rem;max-width:30rem;font-size:1.125rem;color:rgba(246,240,225,.92)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.hero-actions .btn{flex:1 1 13rem}
+
+.badge{
+  position:absolute;top:1.6rem;right:1.2rem;width:5.6rem;height:5.6rem;
+  color:var(--cream);transform:rotate(8deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+}
+.badge svg{width:100%;height:100%}
+.badge .disc{fill:var(--copper)}
+.badge .ring{fill:none;stroke:var(--cream);stroke-width:1.2}
+.badge .ring-thin{fill:none;stroke:var(--cream);stroke-width:.6;opacity:.8}
+.badge text.arc{font-family:var(--body);font-weight:650;font-size:13.5px;letter-spacing:.17em;fill:var(--cream)}
+.badge text.est{font-family:var(--display);font-style:italic;font-size:19px;fill:var(--cream);text-anchor:middle}
+.badge text.yr{font-family:var(--display);font-weight:800;font-size:36px;fill:var(--paper);text-anchor:middle;letter-spacing:-.02em}
+
+@media (min-width:700px){
+  .hero{padding:5rem 0 6rem}
+  .hero::after{inset:1rem}
+  .hero-copy{padding-right:0}
+  .hero-actions .btn{flex:0 0 auto}
+  .badge{width:9.5rem;height:9.5rem;top:auto;bottom:3rem;right:2.4rem}
+}
+@media (min-width:1100px){
+  .badge{width:11.5rem;height:11.5rem;right:max(3rem,calc((100vw - var(--max))/2 + 1rem));bottom:4rem}
+}
+
+/* hero load: one orchestrated reveal, nothing else on the page animates by itself */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span,.hero .tagline,.hero .family-line,.hero-actions{opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+  .hero h1 span:nth-child(1){animation-delay:.05s}
+  .hero h1 span:nth-child(2){animation-delay:.17s}
+  .hero .tagline{animation-delay:.34s}
+  .hero .family-line{animation-delay:.44s}
+  .hero-actions{animation-delay:.56s}
+  .badge{animation:stamp .7s var(--ease) .75s backwards}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.35)}to{opacity:1;transform:rotate(8deg) scale(1)}}
+
+/* ---------- Trust strip ---------- */
+.strip{border-bottom:1px solid var(--line)}
+.strip ul{display:grid;gap:0}
+.strip li{padding:.95rem 0;border-top:1px solid var(--line);font-weight:600;color:var(--navy);display:flex;gap:.7rem;align-items:center}
+.strip li:first-child{border-top:0}
+.strip li::before{content:"";width:.55rem;height:.55rem;background:var(--copper);transform:rotate(45deg);flex:none}
+@media (min-width:700px){
+  .strip ul{grid-template-columns:repeat(3,1fr)}
+  .strip li{border-top:0;border-left:1px solid var(--line);padding:1.2rem 1.6rem;justify-content:center}
+  .strip li:first-child{border-left:0}
+}
+
+/* ---------- Sections ---------- */
+.section{padding:4.5rem 0}
+@media (min-width:900px){.section{padding:6.5rem 0}}
+.sec-head{max-width:46rem;margin-bottom:2.8rem}
+.sec-head h2{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:700;color:var(--navy);font-variation-settings:"SOFT" 40}
+.sec-head p{margin-top:1rem;font-size:1.125rem;color:var(--muted);max-width:38rem}
+.sec-head .rule-double{color:var(--navy)}
+
+/* ---------- Services ---------- */
+.services-grid{display:grid;gap:3rem}
+.service{display:flex;flex-direction:column}
+.service .icon{
+  width:4.4rem;height:4.4rem;color:var(--copper);margin-bottom:1.3rem;padding:.7rem;
+  border:1px solid currentColor;border-radius:50%;
+  box-shadow:0 0 0 4px var(--cream),0 0 0 5px rgba(156,81,32,.45); /* ring within a ring, like an enamel plate */
+}
+.service .icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.service.is-emergency .icon{box-shadow:0 0 0 4px var(--navy),0 0 0 5px rgba(226,154,98,.5)}
+.service > p{min-height:0}
+@media (min-width:900px){.service > p:not(.call-line){min-height:5.6rem}}
+.service h3{font-size:1.9rem;font-weight:700;color:var(--navy)}
+.service > p{margin-top:.7rem;color:var(--muted);max-width:26rem}
+.jobs{margin-top:1.4rem;border-bottom:1px solid var(--line)}
+.jobs li{display:flex;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line);font-weight:550}
+.jobs li::before{content:"";width:.9rem;height:2px;background:var(--copper);flex:none;transform:translateY(-.28em)}
+.service.is-emergency{
+  background:var(--navy);color:var(--cream);padding:2rem 1.6rem;position:relative;
+  box-shadow:inset 0 0 0 5px var(--navy),inset 0 0 0 6px rgba(226,154,98,.55);
+}
+.service.is-emergency .icon{color:var(--copper-bright)}
+.service.is-emergency h3{color:var(--paper)}
+.service.is-emergency > p{color:rgba(246,240,225,.88)}
+.service.is-emergency .jobs,.service.is-emergency .jobs li{border-color:rgba(246,240,225,.25)}
+.service.is-emergency .jobs li::before{background:var(--copper-bright)}
+.service .call-line{margin-top:1.4rem;font-weight:650}
+.service .call-line a{color:var(--copper-bright);text-underline-offset:3px}
+@media (min-width:900px){
+  .services-grid{grid-template-columns:repeat(3,1fr);gap:0}
+  .service{padding:0 2.2rem;border-left:1px solid var(--line)}
+  .service:first-child{padding-left:0;border-left:0}
+  .service.is-emergency{margin-block:-1.5rem;padding:2.5rem 2.2rem;border-left:0}
+}
+
+/* ---------- Estimator (work-order ticket) ---------- */
+.quiz-section{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.quiz-section::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(246,240,225,.035) 0 1px,transparent 1px 34px)}
+.quiz-layout{display:grid;gap:2.4rem;position:relative}
+.quiz-intro h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--paper);font-variation-settings:"SOFT" 40}
+.quiz-intro .rule-double{color:var(--copper-bright)}
+.quiz-intro p{margin-top:1.1rem;color:rgba(246,240,225,.88);font-size:1.125rem;max-width:30rem}
+.quiz-intro .fine{margin-top:1rem;font-size:.95rem;color:rgba(246,240,225,.7)}
+
+.ticket{
+  --notch:var(--navy);
+  position:relative;background:var(--paper);color:var(--ink);border-radius:4px;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 40px -18px rgba(0,0,0,.55);
+  background-image:linear-gradient(var(--copper),var(--copper));
+  background-size:100% 6px;background-repeat:no-repeat;
+}
+.ticket-head{padding:1.5rem 1.4rem 1.2rem;position:relative}
+.ticket-head::after{ /* tear-off perforation */
+  content:"";position:absolute;left:1.1rem;right:1.1rem;bottom:0;border-bottom:2px dashed rgba(19,38,63,.35);
+}
+.ticket-head::before,.ticket-foot-notch{display:none}
+.notch{position:absolute;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--notch);top:calc(var(--head-h,5.6rem) - .7rem)}
+.notch.l{left:-.7rem}.notch.r{right:-.7rem}
+.ticket-title{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.ticket-title b{font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--navy)}
+.ticket-title span{font-size:.95rem;font-weight:600;color:var(--copper)}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.95rem}
+.progress i{height:6px;background:rgba(19,38,63,.14);border-radius:1px;position:relative;overflow:hidden}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.progress i.on::after{transform:scaleX(1)}
+
+.stage{padding:1.6rem 1.4rem 1rem;min-height:23rem;position:relative}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.6rem,4.6vw,2.2rem);font-weight:700;color:var(--navy);outline:none;max-width:26rem}
+.panel .hint{margin-top:.45rem;color:var(--muted);font-size:.98rem}
+.options{display:grid;gap:.7rem;margin-top:1.5rem}
+.opt{
+  display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;
+  padding:1rem 1.1rem;min-height:3.6rem;
+  background:#fff;border:1.5px solid rgba(19,38,63,.3);border-radius:3px;
+  font-weight:600;font-size:1.0625rem;color:var(--navy);cursor:pointer;
+  transition:border-color .18s,background-color .18s,transform .18s var(--ease),box-shadow .18s;
+}
+.opt::before{content:"";width:1.15rem;height:1.15rem;flex:none;border-radius:50%;border:1.5px solid var(--navy);background:radial-gradient(circle,var(--copper) 0 38%,transparent 42%) no-repeat center/0 0;transition:background-size .18s var(--ease),border-color .18s}
+.opt:hover{border-color:var(--copper);transform:translateX(3px)}
+.opt:hover::before{border-color:var(--copper)}
+.opt.is-picked{border-color:var(--copper);background:#fbf1e4;box-shadow:inset 3px 0 0 var(--copper)}
+.opt.is-picked::before{background-size:100% 100%;border-color:var(--copper)}
+@media (min-width:560px){
+  .options.cols{grid-template-columns:1fr 1fr}
+}
+
+.ticket-foot{padding:.4rem 1.4rem 1.4rem;min-height:3.8rem;display:flex;align-items:center}
+.back{
+  background:none;border:0;padding:.6rem .2rem;font-weight:600;color:var(--navy);cursor:pointer;
+  display:inline-flex;gap:.5rem;align-items:center;text-underline-offset:4px
+}
+.back:hover{text-decoration:underline}
+.back svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back[hidden]{display:none}
+
+/* panel transitions */
+.panel.is-leaving{opacity:0;transform:translateX(-18px);transition:opacity .2s ease-out,transform .2s ease-out}
+.panel.is-leaving.back-dir{transform:translateX(18px)}
+.panel.enter-fwd{animation:inFwd .42s var(--ease)}
+.panel.enter-back{animation:inBack .42s var(--ease)}
+@keyframes inFwd{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .panel.is-leaving{transition:none}
+  .panel.enter-fwd,.panel.enter-back{animation:none}
+  .progress i::after{transition:none}
+}
+
+/* result */
+.result .kicker{font-weight:650;color:var(--copper);font-size:1rem}
+.result h3{margin-top:.35rem;font-size:clamp(1.8rem,5vw,2.5rem)}
+.result .why{margin-top:1rem;font-size:1.08rem;max-width:34rem}
+.result .recap{margin-top:1.1rem;padding:.8rem 0;border-block:1px solid var(--line);color:var(--muted);font-size:.98rem}
+.result .actions{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.result .free{font-size:.95rem;color:var(--muted)}
+.result.urgent h3{color:var(--error)}
+.result .call-big{width:100%;font-size:1.25rem;min-height:3.8rem}
+.result .safety{margin-top:1.1rem;font-size:.98rem;padding:.8rem 1rem;border-left:4px solid var(--error);background:#f9ebe6}
+
+@media (min-width:900px){
+  .quiz-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4rem;align-items:start}
+  .quiz-intro{position:sticky;top:7rem}
+  .ticket-head{padding:1.7rem 2.2rem 1.3rem}
+  .ticket-head::after{left:1.6rem;right:1.6rem}
+  .stage{padding:1.9rem 2.2rem 1.2rem}
+  .ticket-foot{padding:.4rem 2.2rem 1.6rem}
+}
+
+/* ---------- Contact form ---------- */
+.contact-layout{display:grid;gap:3rem}
+.contact-aside .sec-head{margin-bottom:1.6rem}
+.contact-list{border-top:1px solid var(--line)}
+.contact-list div{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.contact-list dt{color:var(--muted);font-size:.95rem;padding-top:.1rem}
+.contact-list dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.contact-layout > *{min-width:0}
+.contact-list a{text-underline-offset:3px}
+.contact-aside dl{margin:0}
+
+.form-card{background:var(--paper);border:1px solid var(--line);padding:1.5rem 1.25rem;position:relative;border-radius:3px;
+  box-shadow:0 0 0 5px var(--cream),0 0 0 6px var(--line)}
+.form-grid{display:grid;gap:1.15rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field label{font-weight:650;font-size:.98rem;color:var(--navy)}
+.field label .opt-tag{font-weight:450;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;min-height:3rem;padding:.7rem .85rem;background:#fff;
+  border:1.5px solid rgba(19,38,63,.4);border-radius:3px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.field textarea{min-height:7.5rem;resize:vertical}
+.field select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1.5l6 6 6-6' fill='none' stroke='%2313263f' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(156,81,32,.25)}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--error);background:#fff8f6}
+.field .error{display:none;color:var(--error);font-size:.92rem;font-weight:550}
+.field.has-error .error{display:block}
+.field .help{font-size:.9rem;color:var(--muted)}
+.prefill-note{display:none;margin-bottom:1.2rem;padding:.7rem .9rem;background:#fbf1e4;border-left:4px solid var(--copper);font-size:.97rem}
+.prefill-note.show{display:block}
+.form-actions{margin-top:1.5rem;display:flex;flex-direction:column;gap:.9rem}
+.form-actions .btn{width:100%}
+.form-actions small{color:var(--muted);font-size:.9rem}
+.success{display:none;text-align:left;padding:1.2rem .3rem}
+.success.show{display:block;animation:inFwd .5s var(--ease)}
+.success .tick{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--copper);display:grid;place-items:center;margin-bottom:1.1rem}
+.success .tick svg{width:1.6rem;height:1.6rem;fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.success h3{font-size:2rem;color:var(--navy)}
+.success p{margin-top:.8rem;max-width:30rem}
+.success .btn{margin-top:1.4rem}
+@media (min-width:640px){
+  .form-card{padding:2.2rem 2.2rem}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .field.full{grid-column:1/-1}
+  .form-actions{flex-direction:row;align-items:center;gap:1.2rem}
+  .form-actions .btn{width:auto}
+}
+@media (min-width:960px){
+  .contact-layout{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:4.5rem;align-items:start}
+}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy-deep);color:rgba(246,240,225,.88);padding:3.5rem 0 2rem;border-top:6px solid var(--copper)}
+.footer-grid{display:grid;gap:2.2rem}
+.site-footer h2{font-size:1.9rem;color:var(--paper);font-weight:800;font-variation-settings:"SOFT" 60}
+.site-footer h3{font-family:var(--body);font-size:1rem;font-weight:700;color:var(--copper-bright);letter-spacing:.01em;margin-bottom:.6rem}
+.site-footer p,.site-footer li{font-size:1rem}
+.site-footer a{text-underline-offset:3px}
+.site-footer .lic{margin-top:1rem;font-weight:600;color:var(--cream)}
+.footer-bottom{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid rgba(246,240,225,.2);font-size:.9rem;color:rgba(246,240,225,.7)}
+@media (min-width:760px){
+  .footer-grid{grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem}
+}
+
+/* mobile: keep a persistent tap target for emergencies */
+@media (max-width:420px){
+  .brand img{height:3.1rem}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Emergency bar -->
+<a class="emergency-bar" href="tel:+13025931073" aria-label="24/7 Emergency Service. Call (302) 593-1073">
+  <strong>24/7 Emergency Service.</strong> Call <span class="num">(302) 593-1073</span>
+</a>
+
+<!-- Sticky header -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Hackendorn Electric LLC, home">
+      <img src="hackendorn-logo.png" alt="Hackendorn Electric logo" width="900" height="454">
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#estimator">Project estimator</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-copper header-call" href="tel:+13025931073" aria-label="Call (302) 593-1073">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      <span class="short">Call</span><span class="long">(302) 593-1073</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <!-- Placeholder: swap for a photo of your own crew on a job -->
+    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=70" alt="" loading="eager" onerror="this.remove()">
+  </div>
+
+  <div class="badge" role="img" aria-label="Established 1987">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="arc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+      <circle class="disc" cx="100" cy="100" r="96"/>
+      <circle class="ring" cx="100" cy="100" r="90"/>
+      <circle class="ring-thin" cx="100" cy="100" r="55"/>
+      <text class="arc"><textPath href="#arc" startOffset="0">HACKENDORN ELECTRIC · WILMINGTON, DE ·</textPath></text>
+      <text class="est" x="100" y="97">Est.</text>
+      <text class="yr" x="100" y="131">1987</text>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span>Hackendorn</span><span>Electric</span></h1>
+      <p class="tagline">Wired with Skill, Powered with Integrity.</p>
+      <p class="family-line">A family-owned electrical contractor serving Wilmington and all of New Castle County.</p>
+      <div class="hero-actions">
+        <a class="btn btn-copper" href="#contact">Get a Free Estimate</a>
+        <a class="btn btn-outline-light" href="tel:+13025931073">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          Call (302) 593-1073
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <ul>
+      <li>Free estimates</li>
+      <li>Licensed and insured in Delaware</li>
+      <li>Family-owned and locally run</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="services-title">Homes, businesses, and the calls that can’t wait</h2>
+      <span class="rule-double" aria-hidden="true"></span>
+    </div>
+
+    <div class="services-grid">
+      <article class="service">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M5 22 24 6l19 16"/><path d="M10 19v22h28V19"/><rect x="19" y="26" width="10" height="9" rx="1.5"/><path d="M22.5 29v2M25.5 29v2"/></svg>
+        </div>
+        <h3>Residential</h3>
+        <p>Safe, tidy electrical work for the homes of our neighbors, from old rowhouses to new builds.</p>
+        <ul class="jobs">
+          <li>Panel upgrades</li>
+          <li>Rewiring</li>
+          <li>Lighting and outlets</li>
+          <li>EV charger installs</li>
+        </ul>
+      </article>
+
+      <article class="service">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 42V8h20v34"/><path d="M30 18h8v24"/><path d="M5 42h38"/><path d="M15 14h4M21 14h4M15 21h4M21 21h4M15 28h4M21 28h4"/><path d="M19 42v-6h4v6"/></svg>
+        </div>
+        <h3>Commercial</h3>
+        <p>Reliable work for offices, shops, and landlords, scheduled around your business day.</p>
+        <ul class="jobs">
+          <li>Office and retail wiring</li>
+          <li>Tenant fit-outs</li>
+          <li>Lighting retrofits</li>
+          <li>Code corrections</li>
+        </ul>
+      </article>
+
+      <article class="service is-emergency">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="3"/><rect x="19" y="11" width="10" height="13" rx="1.5"/><path d="M19 24l10-5"/><path d="M19 32h10M19 37h10"/></svg>
+        </div>
+        <h3>Emergency, 24/7</h3>
+        <p>When something is wrong at 2 a.m., a real person answers and a technician gets moving.</p>
+        <ul class="jobs">
+          <li>Power outages</li>
+          <li>Burning smells</li>
+          <li>Tripping breakers</li>
+          <li>Storm damage</li>
+        </ul>
+        <p class="call-line">Call <a href="tel:+13025931073">(302) 593-1073</a> any hour.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Estimator -->
+<section class="section quiz-section on-dark" id="estimator" aria-labelledby="quiz-title">
+  <div class="wrap quiz-layout">
+    <div class="quiz-intro">
+      <h2 id="quiz-title">Not sure what you need? Tell us about the job.</h2>
+      <span class="rule-double" aria-hidden="true"></span>
+      <p>Answer four quick questions and we’ll point you to the right service and get your estimate request started.</p>
+      <p class="fine">Takes about a minute. No sign-up, and nothing is sent until you choose to.</p>
+    </div>
+
+    <div class="ticket" id="quiz">
+      <span class="notch l" aria-hidden="true"></span><span class="notch r" aria-hidden="true"></span>
+      <div class="ticket-head" id="ticketHead">
+        <div class="ticket-title"><b>Project estimator</b><span id="stepLabel" aria-live="polite">Question 1 of 4</span></div>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="ticket-foot">
+        <button type="button" class="back" id="backBtn" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-layout">
+    <div class="contact-aside">
+      <div class="sec-head">
+        <h2 id="contact-title">Request your free estimate</h2>
+        <span class="rule-double" aria-hidden="true"></span>
+        <p>Tell us a little about the job. A member of the family will call you back, usually within one business day.</p>
+      </div>
+      <dl class="contact-list">
+        <div><dt>Owner</dt><dd>Chris Hackendorn</dd></div>
+        <div><dt>Call</dt><dd><a href="tel:+13025931073">(302) 593-1073</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@hackendornelectrical.com">info@hackendornelectrical.com</a></dd></div>
+        <div><dt>Service area</dt><dd>Wilmington, Newark, Hockessin, Pike Creek, New Castle, and nearby</dd></div>
+        <div><dt>Emergencies</dt><dd>Answered 24/7</dd></div>
+      </dl>
+    </div>
+
+    <div class="form-card">
+      <div class="prefill-note" id="prefillNote" role="status">We filled in the service and timing from your answers. Change anything that’s not right.</div>
+
+      <form id="estimateForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="error" id="e-name">Enter your name so we know who to ask for.</span>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(302) 555-0123" required aria-describedby="e-phone">
+            <span class="error" id="e-phone">Enter a 10-digit phone number, like (302) 555-0123.</span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="e-email">
+            <span class="error" id="e-email">Enter an email address like you@example.com.</span>
+          </div>
+          <div class="field">
+            <label for="f-town">Address or town</label>
+            <input id="f-town" name="town" type="text" autocomplete="address-level2" placeholder="Street address, or just your town" required aria-describedby="e-town">
+            <span class="error" id="e-town">Tell us the address or town where the work is.</span>
+          </div>
+          <div class="field">
+            <label for="f-service">Type of work</label>
+            <select id="f-service" name="service" required aria-describedby="e-service">
+              <option value="">Choose a service</option>
+              <option>Panel upgrade</option>
+              <option>Lighting &amp; outlets</option>
+              <option>Rewiring</option>
+              <option>EV charger install</option>
+              <option>Troubleshooting / repair</option>
+              <option>Office or retail wiring</option>
+              <option>Tenant fit-out</option>
+              <option>Lighting retrofit</option>
+              <option>Code correction</option>
+              <option>Emergency / storm damage</option>
+              <option>Something else</option>
+            </select>
+            <span class="error" id="e-service">Choose the closest type of work.</span>
+          </div>
+          <div class="field">
+            <label for="f-urgency">How soon do you need us?</label>
+            <select id="f-urgency" name="urgency" required aria-describedby="e-urgency">
+              <option value="">Choose a timeframe</option>
+              <option>Emergency – today</option>
+              <option>This week</option>
+              <option>This month</option>
+              <option>Just planning</option>
+            </select>
+            <span class="error" id="e-urgency">Choose how soon you need us.</span>
+          </div>
+          <div class="field">
+            <label for="f-date">Preferred date <span class="opt-tag">(optional)</span></label>
+            <input id="f-date" name="date" type="date" aria-describedby="e-date">
+            <span class="error" id="e-date">Pick today or a later date.</span>
+          </div>
+          <div class="field full">
+            <label for="f-message">Anything we should know? <span class="opt-tag">(optional)</span></label>
+            <textarea id="f-message" name="message" placeholder="What’s going on, what you’d like done, or the best time to call."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-copper" type="submit">Request My Free Estimate</button>
+          <small>Emergency? Please call <a href="tel:+13025931073">(302) 593-1073</a> instead of waiting for a reply.</small>
+        </div>
+      </form>
+
+      <div class="success" id="success" role="status" tabindex="-1">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 id="successTitle">Thank you. We’ve got your request.</h3>
+        <p id="successBody">A member of the Hackendorn family will call you within one business day to set up your free estimate.</p>
+        <button type="button" class="btn btn-ghost" id="againBtn">Send another request</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Hackendorn Electric LLC</h2>
+        <p>Owned and run by Chris Hackendorn</p>
+        <p class="lic">Licensed &amp; Insured – DE License #[NUMBER]</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:+13025931073">(302) 593-1073</a></p>
+        <p><a href="mailto:info@hackendornelectrical.com">info@hackendornelectrical.com</a></p>
+      </div>
+      <div>
+        <h3>Service area</h3>
+        <p>Wilmington, Newark, Hockessin, Pike Creek, New Castle, and the rest of New Castle County, Delaware.</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li>Monday to Friday, 7 am to 5 pm</li>
+          <li>Saturday by appointment</li>
+          <li>Emergency calls answered 24/7</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Hackendorn Electric LLC. A family business in Wilmington, Delaware since 1987.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Business details used by the estimator result (keep in sync with the HTML above) ---- */
+  var PHONE_DISPLAY = '(302) 593-1073';
+  var PHONE_TEL = 'tel:+13025931073';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ==================== ESTIMATOR ==================== */
+  var steps = [
+    { key: 'place', q: 'Is this for your home or business?', cols: true,
+      opts: ['Home', 'Business'] },
+    { key: 'need', q: 'What do you need help with?', cols: true,
+      opts: ['Panel upgrade', 'Lighting & outlets', 'Rewiring', 'EV charger', 'Troubleshooting / repair', 'Something else'] },
+    { key: 'age', q: 'How old is the building?', cols: true,
+      opts: ['Under 20 years', '20–50 years', '50+ years', 'Not sure'] },
+    { key: 'urgency', q: 'How soon do you need us?', cols: true,
+      opts: ['Emergency – today', 'This week', 'This month', 'Just planning'] }
+  ];
+
+  /* what each choice recommends, and the matching value in the form's dropdown */
+  var services = {
+    'Panel upgrade': {
+      name: 'Electrical panel upgrade', form: 'Panel upgrade',
+      desc: 'We replace or upgrade your breaker panel so it can safely carry today’s loads, after checking the service coming into the building.'
+    },
+    'Lighting & outlets': {
+      name: 'Lighting and outlet installation', form: 'Lighting & outlets',
+      desc: 'We add, move, or replace lights, switches, and outlets, including grounded and GFCI outlets where they’re needed.'
+    },
+    'Rewiring': {
+      name: 'Rewiring', form: 'Rewiring',
+      desc: 'We replace worn or outdated wiring, usually one section at a time, and patch up neatly so the work is easy to live with.'
+    },
+    'EV charger': {
+      name: 'EV charger installation', form: 'EV charger install',
+      desc: 'We check your panel capacity, then mount and wire a dedicated charger circuit so you can charge at home overnight.'
+    },
+    'Troubleshooting / repair': {
+      name: 'Troubleshooting and repair', form: 'Troubleshooting / repair',
+      desc: 'We track down the cause of dead outlets, flickering lights, or breakers that keep tripping, then fix it properly.'
+    },
+    'Something else': {
+      name: 'A custom electrical visit', form: 'Something else',
+      desc: 'We come out, look at what you have in mind, and walk you through the options before any work begins.'
+    }
+  };
+
+  var stage = document.getElementById('stage');
+  var backBtn = document.getElementById('backBtn');
+  var stepLabel = document.getElementById('stepLabel');
+  var bars = document.querySelectorAll('.progress i');
+  var ticket = document.getElementById('quiz');
+  var head = document.getElementById('ticketHead');
+
+  var answers = {};
+  var current = 0;
+  var busy = false;
+  var panels = [];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  steps.forEach(function (s, i) {
+    var p = el('div', 'panel');
+    p.hidden = i !== 0;
+    var h = el('h3', null, s.q);
+    h.tabIndex = -1;
+    p.appendChild(h);
+    var wrap = el('div', 'options' + (s.cols ? ' cols' : ''));
+    s.opts.forEach(function (label) {
+      var b = el('button', 'opt', label);
+      b.type = 'button';
+      b.addEventListener('click', function () { choose(i, label, b); });
+      wrap.appendChild(b);
+    });
+    p.appendChild(wrap);
+    stage.appendChild(p);
+    panels.push(p);
+  });
+  var resultPanel = el('div', 'panel result');
+  resultPanel.hidden = true;
+  stage.appendChild(resultPanel);
+  panels.push(resultPanel);
+
+  function update() {
+    var onResult = current === steps.length;
+    stepLabel.textContent = onResult ? 'Your recommendation' : 'Question ' + (current + 1) + ' of ' + steps.length;
+    bars.forEach(function (b, i) { b.classList.toggle('on', onResult || i <= current); });
+    backBtn.hidden = current === 0;
+    // reflect a previous answer if the person comes back
+    if (!onResult) {
+      var key = steps[current].key;
+      panels[current].querySelectorAll('.opt').forEach(function (b) {
+        b.classList.toggle('is-picked', answers[key] === b.textContent);
+      });
+    }
+  }
+
+  function go(to) {
+    if (busy || to === current) return;
+    busy = true;
+    var dir = to > current ? 1 : -1;
+    var from = panels[current], next = panels[to];
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (to === steps.length) renderResult();
+    from.classList.add('is-leaving');
+    if (dir < 0) from.classList.add('back-dir');
+    setTimeout(function () {
+      from.hidden = true;
+      from.classList.remove('is-leaving', 'back-dir');
+      next.hidden = false;
+      next.classList.add(dir > 0 ? 'enter-fwd' : 'enter-back');
+      current = to;
+      update();
+      var focusTarget = next.querySelector('h3');
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+      setTimeout(function () { next.classList.remove('enter-fwd', 'enter-back'); busy = false; }, reduce ? 0 : 430);
+    }, reduce ? 0 : 200);
+  }
+
+  function choose(i, label, btn) {
+    if (busy) return;
+    answers[steps[i].key] = label;
+    panels[i].querySelectorAll('.opt').forEach(function (b) { b.classList.toggle('is-picked', b === btn); });
+    // pausing briefly lets the selection register before the slide
+    setTimeout(function () { go(i + 1); }, 240);
+  }
+
+  backBtn.addEventListener('click', function () { go(current - 1); });
+
+  function recap() {
+    var parts = [answers.place === 'Business' ? 'For your business' : 'For your home'];
+    if (answers.age === 'Not sure') parts.push('building age unknown');
+    else parts.push('building is ' + answers.age.toLowerCase().replace('years', 'years old'));
+    parts.push('needed: ' + answers.urgency.toLowerCase());
+    return parts.join(', ');
+  }
+
+  function renderResult() {
+    resultPanel.innerHTML = '';
+    var svc = services[answers.need];
+    var urgent = answers.urgency === 'Emergency – today';
+
+    if (urgent) {
+      resultPanel.classList.add('urgent');
+      resultPanel.appendChild(el('p', 'kicker', 'This sounds urgent'));
+      var h = el('h3', null, 'Let’s get someone to you today.');
+      h.tabIndex = -1;
+      resultPanel.appendChild(h);
+      resultPanel.appendChild(el('p', 'why', 'You mentioned ' + svc.name.toLowerCase() + '. The fastest way to reach a technician is by phone, so skip the form and call us now. We answer emergency calls 24/7.'));
+      var actions = el('div', 'actions');
+      var call = el('a', 'btn btn-copper call-big', 'Call us now at ' + PHONE_DISPLAY);
+      call.href = PHONE_TEL;
+      actions.appendChild(call);
+      resultPanel.appendChild(actions);
+      resultPanel.appendChild(el('p', 'safety', 'If you see smoke or flames, or anyone is in danger, call 911 first and get everyone outside.'));
+      var again = el('button', 'back', 'Start over');
+      again.type = 'button';
+      again.addEventListener('click', restart);
+      resultPanel.appendChild(again);
+      return;
+    }
+
+    resultPanel.classList.remove('urgent');
+    var extra = '';
+    if (answers.age === '50+ years') extra = 'Because the building is older, we’ll also look over the existing wiring so nothing outdated holds the new work back.';
+    else if (answers.age === 'Not sure') extra = 'Not sure how old the wiring is? We’ll check it during the visit and tell you what we find.';
+    else if (answers.place === 'Business') extra = 'We’ll plan the work around your business hours to keep disruption low.';
+
+    resultPanel.appendChild(el('p', 'kicker', 'We recommend'));
+    var title = el('h3', null, svc.name);
+    title.tabIndex = -1;
+    resultPanel.appendChild(title);
+    resultPanel.appendChild(el('p', 'why', svc.desc + (extra ? ' ' + extra : '')));
+    resultPanel.appendChild(el('p', 'recap', recap() + '.'));
+
+    var acts = el('div', 'actions');
+    var book = el('button', 'btn btn-copper', 'Book My Free Estimate');
+    book.type = 'button';
+    book.addEventListener('click', bookFromQuiz);
+    acts.appendChild(book);
+    acts.appendChild(el('span', 'free', 'No cost and no obligation.'));
+    resultPanel.appendChild(acts);
+
+    var restartBtn = el('button', 'back', 'Start over');
+    restartBtn.type = 'button';
+    restartBtn.style.marginTop = '.8rem';
+    restartBtn.addEventListener('click', restart);
+    resultPanel.appendChild(restartBtn);
+  }
+
+  function restart() {
+    answers = {};
+    resultPanel.classList.remove('urgent');
+    // jump straight to question 1 with the usual slide
+    go(0);
+  }
+
+  /* quiz -> form hand-off */
+  var form = document.getElementById('estimateForm');
+  var fService = document.getElementById('f-service');
+  var fUrgency = document.getElementById('f-urgency');
+  var fMessage = document.getElementById('f-message');
+  var fName = document.getElementById('f-name');
+  var note = document.getElementById('prefillNote');
+
+  function bookFromQuiz() {
+    var svc = services[answers.need];
+    showForm();
+    fService.value = svc.form;
+    fUrgency.value = answers.urgency;
+    clearError(fService.closest('.field'));
+    clearError(fUrgency.closest('.field'));
+    if (!fMessage.value.trim()) {
+      fMessage.value = 'Estimator answers: ' + answers.place.toLowerCase() + ', building age ' + (answers.age === 'Not sure' ? 'unknown' : answers.age.toLowerCase()) + ', needed ' + answers.urgency.toLowerCase() + '.';
+    }
+    note.classList.add('show');
+    document.getElementById('contact').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(function () { fName.focus({ preventScroll: true }); }, 600);
+  }
+
+  /* ==================== FORM ==================== */
+  var success = document.getElementById('success');
+  var dateInput = document.getElementById('f-date');
+  var phoneInput = document.getElementById('f-phone');
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  dateInput.min = todayStr();
+
+  // light phone formatting as people type
+  phoneInput.addEventListener('input', function () {
+    var d = phoneInput.value.replace(/\D/g, '');
+    if (d.length > 10 && d[0] === '1') d = d.slice(1);
+    d = d.slice(0, 10);
+    var out = d;
+    if (d.length > 6) out = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    else if (d.length > 3) out = '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    else if (d.length > 0) out = '(' + d;
+    phoneInput.value = out;
+  });
+
+  var rules = {
+    'f-name':    function (v) { return v.trim().length >= 2; },
+    'f-phone':   function (v) { return v.replace(/\D/g, '').length === 10; },
+    'f-email':   function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+    'f-town':    function (v) { return v.trim().length >= 2; },
+    'f-service': function (v) { return v !== ''; },
+    'f-urgency': function (v) { return v !== ''; },
+    'f-date':    function (v) { return v === '' || v >= todayStr(); }
+  };
+
+  function clearError(field) {
+    field.classList.remove('has-error');
+    var c = field.querySelector('input,select,textarea');
+    if (c) c.removeAttribute('aria-invalid');
+  }
+  function validateField(id) {
+    var c = document.getElementById(id);
+    var ok = rules[id](c.value);
+    var field = c.closest('.field');
+    field.classList.toggle('has-error', !ok);
+    if (ok) c.removeAttribute('aria-invalid'); else c.setAttribute('aria-invalid', 'true');
+    return ok;
+  }
+  Object.keys(rules).forEach(function (id) {
+    var c = document.getElementById(id);
+    c.addEventListener('blur', function () { if (c.value !== '' || c.closest('.field').classList.contains('has-error')) validateField(id); });
+    c.addEventListener('input', function () { if (c.closest('.field').classList.contains('has-error')) validateField(id); });
+    c.addEventListener('change', function () { validateField(id); });
+  });
+
+  function showForm() {
+    success.classList.remove('show');
+    form.style.display = '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    Object.keys(rules).forEach(function (id) {
+      if (!validateField(id) && !firstBad) firstBad = document.getElementById(id);
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var data = {
+      name: fName.value.trim(),
+      phone: phoneInput.value,
+      email: document.getElementById('f-email').value.trim(),
+      town: document.getElementById('f-town').value.trim(),
+      service: fService.value,
+      urgency: fUrgency.value,
+      date: dateInput.value,
+      message: fMessage.value.trim()
+    };
+
+    /* ---- SEND THE REQUEST ----
+       This page has no server, so nothing is transmitted yet. To receive requests, post `data` to a form
+       service (Formspree, Netlify Forms, Getform) or your own endpoint, e.g.:
+         fetch('https://formspree.io/f/YOUR_ID', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
+       and only show the success message after it resolves. */
+
+    var first = data.name.split(/\s+/)[0];
+    document.getElementById('successTitle').textContent = 'Thank you, ' + first + '. We’ve got your request.';
+    var body = 'A member of the Hackendorn family will call you at ' + data.phone + ' within one business day to set up your free estimate.';
+    if (data.urgency === 'Emergency – today') body = 'You said this is an emergency, so please don’t wait on us. Call ' + PHONE_DISPLAY + ' now and we’ll send someone out.';
+    document.getElementById('successBody').textContent = body;
+    form.style.display = 'none';
+    note.classList.remove('show');
+    success.classList.add('show');
+    success.focus({ preventScroll: true });
+    success.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function () {
+    form.reset();
+    Object.keys(rules).forEach(function (id) { clearError(document.getElementById(id).closest('.field')); });
+    showForm();
+    fName.focus();
+  });
+
+  /* keep the ticket's tear-off notches aligned with the perforation */
+  function placeNotches() { ticket.style.setProperty('--head-h', head.offsetHeight + 'px'); }
+  placeNotches();
+  window.addEventListener('resize', placeNotches);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeNotches);
+
+  update();
+})();
+</script>
+</body>
+</html>
